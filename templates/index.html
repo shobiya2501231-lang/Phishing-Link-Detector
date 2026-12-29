@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing Link Detector</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔐 Phishing Link Detector</h1>
+
+        <p class="subtitle">
+            Check website URLs for suspicious signs
+        </p>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter website URL..."
+                value="{{ entered_url }}"
+                required
+            >
+
+            <button type="submit">
+                Scan URL
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>{{ result.status }}</h2>
+
+            <h3>Risk Score: {{ result.score }}/100</h3>
+
+            <h3>Detected Indicators:</h3>
+
+            <ul>
+                {% for reason in result.reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+        <div class="footer">
+            <p>
+                Stay alert. Think before you click!
+            </p>
+
+            <small>
+                This tool provides basic URL warning indicators.
+                It cannot guarantee website safety.
+            </small>
+        </div>
+
+    </div>
+
+</body>
+</html>
